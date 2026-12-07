@@ -1,34 +1,37 @@
-# Obstacle Detector Car with One Sensor
+# Obstacle detector car with one sensor
 
-This repository provides the necessary instructions and code to build an Arduino-based obstacle detection car using a **single ultrasonic sensor** to avoid obstacles.
+Autonomous obstacle-avoidance robot car built on Arduino Uno using an H-bridge motor driver, four DC motors, and one HC-SR04 ultrasonic sensor.
 
-## Required Components
-Here is the list of components you'll need for this project:
+## Required hardware
 
-- **Arduino Uno**
-- **Motor Driver**
-- **4 DC Motors**
-- **1 Ultrasonic Sensor (HC-SR04)**
-- **Car Chassis and Tyres**
-- **Power Supply/Battery**
+- Arduino Uno
+- L298N or compatible H-bridge motor driver
+- 4 DC motors with chassis and wheels
+- 1 HC-SR04 ultrasonic sensor
+- Battery power supply (12V to motor driver, shared ground with Arduino)
 
-## Circuit Connections
-### Ultrasonic Sensor to Arduino:
-- **Sensor** (Front):
-  - Trig to pin 4
-  - Echo to pin 7
+## Pinout
 
-### Motor Driver to Arduino:
-- **Motor A (Front Left):**
-  - IN1 to pin 5
-  - IN2 to pin 6
-- **Motor B (Back Left):**
-  - IN3 to pin 9
-  - IN4 to pin 10
+| Component | Signal | Arduino pin |
+|---|---|---|
+| HC-SR04 sensor | Trig | 4 |
+| HC-SR04 sensor | Echo | 7 |
+| Motor driver (left side) | IN1 | 5 |
+| Motor driver (left side) | IN2 | 6 |
+| Motor driver (right/back) | IN3 | 9 |
+| Motor driver (right/back) | IN4 | 10 |
 
-### Power Supply:
-- **12V** to the motor driver
-- **Ground** to battery ground
+## Obstacle avoidance behavior
 
-## Code
-The code for controlling the car based on obstacle distance detection from the ultrasonic sensor is provided in the `obstacle_detector_car.ino` file.
+Every 100 ms, `obstacle_detector_car.ino` triggers an ultrasonic pulse and converts echo duration to centimeters (`distance = x / 58`):
+
+- `distance > 20` cm: drives forward (`avance()`).
+- `15 <= distance <= 20` cm: stops for 100 ms and turns right (`droite()`) for 400 ms.
+- `distance < 15` cm: reverses (`recul()`) for 300 to 400 ms before rechecking.
+
+## Upload
+
+1. Open `obstacle_detector_car.ino` in the Arduino IDE.
+2. Select Arduino Uno as the target board and choose the serial port.
+3. Upload the sketch and disconnect the USB cable.
+4. Power the chassis from the battery pack.
